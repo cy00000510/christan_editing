@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --bg-paper: #FAFAF7;
+  --color-primary: #385E4E;
+  --color-primary-dark: #284438;
+  --color-accent-light: #EBF1ED;
+  --color-accent-border: #CBD5D0;
+  --color-amber: #D97706;
+  --color-amber-bg: #FFFBEB;
+  --color-green-bg: #ECFDF5;
+  --color-green-text: #065F46;
+}
+
+@theme inline {
+  --color-background: var(--bg-paper);
+  --color-foreground: #1a1a1a;
+  --font-sans: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--bg-paper);
+  color: #1a1a1a;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Textarea drag-over highlight */
+.drag-over {
+  border-color: var(--color-primary) !important;
+  background: var(--color-accent-light) !important;
+}
+
+/* Applied correction highlight */
+.hl-applied {
+  background-color: #D1FAE5;
+  color: #065F46;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* Pending correction highlight */
+.hl-pending {
+  background-color: #FEF3C7;
+  color: #92400E;
+  border-bottom: 2px solid #F59E0B;
+  padding: 0 3px;
+  border-radius: 3px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.hl-pending:hover {
+  background-color: #FDE68A;
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(2px);
+}

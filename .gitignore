@@ -1,0 +1,19 @@
+# Large raw source PDFs and archives (exceeds GitHub 100MB limit)
+source/
+
+# Environment variables (never commit secrets)
+.env*
+!.env.local.example
+!.env*.example
+
+# Dependencies & build outputs
+node_modules/
+.next/
+out/
+build/
+
+# Logs & OS artifacts
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db

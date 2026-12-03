@@ -1,0 +1,20 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 사용자 본인의 커스텀 단어장 및 문법 규칙만 읽기/쓰기 허용
+    match /users/{userId}/customTerms/{termId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    match /users/{userId}/grammarRules/{ruleId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // 일일 AI 무료 사용량은 서버(Firebase Admin SDK)에서만 읽고/쓰기 허용
+    match /users/{userId}/usage/{dateKey} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if false;
+    }
+  }
+}
